@@ -10,24 +10,30 @@ private class IntegrationSeriesDay1Test {
 
     @isTest
     static void testGetUsers() {
+        // Set Mock Response
         Test.setMock(HttpCalloutMock.class, new ReqresMock());
 
-        ReqresWrapper response =
-            IntegrationSeriesDay1.getUserList('2', '1');
+        // Call method
+        ReqresWrapper response = IntegrationSeriesDay1.getUserList('2', '1');
 
-        System.assertNotEquals(null, response);
-        System.assertEquals(1, response.page);
-        System.assertEquals(2, response.per_page);
+        // Assertions
+        System.assertNotEquals(null, response, 'Response should not be null');
+        System.assertEquals(1, response.page, 'Page number mismatch');
+        System.assertEquals(2, response.per_page, 'Per page mismatch');
+        System.assertEquals(0, response.data.size(), 'Expected empty data list');
     }
 
     @isTest
     static void testCreateUser() {
+        // Set Mock Response
         Test.setMock(HttpCalloutMock.class, new ReqresMock());
 
-        String result =
-            IntegrationSeriesDay1.createUser('Pavan', 'Developer');
+        // Call method
+        String result = IntegrationSeriesDay1.createUser('Pavan', 'Developer');
 
-        System.assert(result.contains('id'));
-        System.assert(result.contains('Pavan'));
+        // Assertions
+        System.assert(result.contains('"id"'), 'Response must contain id');
+        System.assert(result.contains('"Pavan"'), 'Response must contain name');
+        System.assert(result.contains('"Developer"'), 'Response must contain job');
     }
 }
